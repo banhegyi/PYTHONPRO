@@ -1,0 +1,97 @@
+def kor_kerulete(r, pi=3.14):
+    return 2 * r * pi
+
+print(kor_kerulete(10))
+
+print('-----------------------------------------------')
+
+def sum(a, b):
+    return a+b
+    
+print(sum(10,20)) # ha több pozicionális paramétert adunk meg hibára fut
+print('-----------------------------------------------')
+
+# *args paramétert kell írni a függvény opcionális paraméterébe és
+# így nem fog hibára futni, ha több paramétert adok meg
+
+def sum(*args):
+    print(args)                  #így egy tupl-be teszi bele az értékeket
+    print(args[2] + args[3])     # így lehet összeadni a pozicionális paraméterekt
+    
+sum(10,20,30,40) 
+
+print('-----------------------------------------------')
+
+def szavak(*args):
+    return [len(szoveg) for szoveg in args]     # karakterek számát adja vissza
+    
+print(szavak('dd', 'eee', 'ccc', 'dd', 'bcgdf'))
+
+print('------------------------------------------------')
+
+def leghosszabb_szavak(*args):
+    return max (args, key=len) if args else None     # leghosszabb szót adja vissza
+    
+print(leghosszabb_szavak('dd', 'eee', 'ccc', 'dd', 'bcgdf'))
+
+print('-------------------------------------------------')
+
+# órai példa 2025.01.29 8. pl.
+
+def profile_data(**kwargs):
+    print(kwargs)
+    return '\n'.join(f'{key}: {value}' for key, value in kwargs.items())
+     # \n delimiter 
+
+print(profile_data(name='Emily', age=20))
+
+print('--------------------------------------------------')
+
+							---  1. oldal ---
+
+
+
+# van egy kosarunk és a termékek értékeit összeadjuk
+
+def kosar(**cart_items):
+    return sum (cart_items.values())
+    
+print(kosar(apples=1, bananas=3, oranges=5))
+
+--------------------------------------------------------------
+# másik megoldás az előző feladatnak
+def kosar(**cart_items):
+    return sum (cart_items.values())
+    
+cart_items = {'apples' : 1, 'bananas' : 3, 'oranges' : 5}
+    
+print (kosar(**cart_items))
+
+----------------------------------------------------------------
+
+def szavak(*szavak, elvalaszto='.'):
+    return elvalaszto.join(szavak)
+
+print(szavak('aa', 'ba', 'ca', 'daaaa', 'ea'))  REST OPERATOR
+			Beleteszi őket ponttal elválasztva
+
+---------------------------------------------------------------------------------
+
+
+nevek1 = ['Andi', 'Irma', 'Éva', 'Kinga', 'Rita', True, 10]
+nevek2 = ['Ati', 'István', 'Lajos', 'Zsolt', 'Péter']
+
+
+def nev_printer(nev_lista):
+    for nev in nev_lista:
+        if isinstance(nev, str):      # ha a név string típus, 
+            print(nev.upper())        # akkor nagybetűssé alakítjuk
+        else:
+            print('Nem string típus, hanem:' + str(type(nev)))  #különben kiíratjuk a típusát
+            
+nev_printer(nevek1)
+print('------------')
+nev_printer(nevek2)
+
+		
+							---- 2 -----
